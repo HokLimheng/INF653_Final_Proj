@@ -1,0 +1,99 @@
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">User Management</h1>
+    <p class="text-sm text-slate-500 mt-0.5">Manage system accounts and roles</p>
+  </div>
+  <a href="/users/new"
+    class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+    Add User
+  </a>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 overflow-hidden">
+  {{#if users.length}}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="bg-slate-50 border-b border-slate-100">
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Username</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Role</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Status</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Created</th>
+          <th class="px-5 py-3.5 text-right text-xs font-semibold text-slate-500 uppercase tracking-wide">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-50">
+        {{#each users}}
+        <tr class="hover:bg-slate-50/70 transition-colors {{#unless isActive}}opacity-60{{/unless}}">
+          <td class="px-5 py-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-xs font-bold uppercase flex-shrink-0">
+                {{username.[0]}}
+              </div>
+              <div>
+                <p class="font-semibold text-slate-800">{{username}}</p>
+                {{#if (eq _id ../user._id)}}
+                <span class="text-xs text-indigo-600 font-medium">You</span>
+                {{/if}}
+              </div>
+            </div>
+          </td>
+          <td class="px-5 py-3.5">
+            <form method="POST" action="/users/{{_id}}/role">
+              <select name="role" onchange="this.form.submit()"
+                class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer">
+                <option value="Admin" {{#if (eq role "Admin")}}selected{{/if}}>Admin</option>
+                <option value="Technician" {{#if (eq role "Technician")}}selected{{/if}}>Technician</option>
+              </select>
+            </form>
+          </td>
+          <td class="px-5 py-3.5">
+            {{#if isActive}}
+            <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>Active
+            </span>
+            {{else}}
+            <span class="inline-flex items-center gap-1 bg-slate-100 text-slate-500 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>Disabled
+            </span>
+            {{/if}}
+          </td>
+          <td class="px-5 py-3.5 text-xs text-slate-500">{{formatDate createdAt}}</td>
+          <td class="px-5 py-3.5 text-right">
+            {{#if isActive}}
+            <form method="POST" action="/users/{{_id}}/status"
+              onsubmit="return confirm('Disable this user?')">
+              <input type="hidden" name="isActive" value="false" />
+              <button type="submit"
+                {{#if (eq _id ../user._id)}}disabled title="Cannot disable yourself"{{/if}}
+                class="inline-flex items-center gap-1.5 text-xs font-medium border border-red-200 text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                Disable
+              </button>
+            </form>
+            {{else}}
+            <form method="POST" action="/users/{{_id}}/status">
+              <input type="hidden" name="isActive" value="true" />
+              <button type="submit"
+                class="inline-flex items-center gap-1.5 text-xs font-medium border border-emerald-200 text-emerald-600 hover:bg-emerald-50 px-3 py-1.5 rounded-lg transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Enable
+              </button>
+            </form>
+            {{/if}}
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="flex flex-col items-center justify-center py-20 text-slate-400">
+    <svg class="w-14 h-14 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+    </svg>
+    <p class="text-sm font-medium text-slate-500">No users found.</p>
+  </div>
+  {{/if}}
+</div>

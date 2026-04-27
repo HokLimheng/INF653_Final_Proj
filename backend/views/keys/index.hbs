@@ -1,0 +1,141 @@
+<!-- New key reveal modal -->
+{{#if newKey}}
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg">
+    <div class="bg-emerald-500 rounded-t-2xl px-6 py-4">
+      <div class="flex items-center gap-2 text-white">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        <h2 class="font-bold text-lg">API Key Generated Successfully</h2>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4 mb-5">
+        <svg class="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        <p class="text-sm text-amber-800">
+          <strong>Copy this key now.</strong> It will <strong>not</strong> be shown again after you leave this page.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <input type="text" id="rawKey" value="{{newKey}}" readonly
+          class="flex-1 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button type="button" id="copyBtn"
+          onclick="navigator.clipboard.writeText(document.getElementById('rawKey').value).then(()=>{document.getElementById('copyBtn').textContent='Copied!';document.getElementById('copyBtn').classList.replace('bg-slate-100','bg-emerald-100');})"
+          class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex-shrink-0">
+          Copy
+        </button>
+      </div>
+    </div>
+    <div class="border-t border-slate-100 px-6 py-4">
+      <a href="/keys"
+        class="w-full inline-flex justify-center items-center bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+        I have copied the key &rarr;
+      </a>
+    </div>
+  </div>
+</div>
+{{/if}}
+
+<!-- Header -->
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">API Keys</h1>
+    <p class="text-sm text-slate-500 mt-0.5">Manage programmatic access tokens</p>
+  </div>
+  <button onclick="document.getElementById('generateForm').classList.toggle('hidden')"
+    class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+    Generate Key
+  </button>
+</div>
+
+<!-- Inline generate form (hidden by default) -->
+<div id="generateForm" class="hidden bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 p-5 mb-6">
+  <h2 class="text-sm font-semibold text-slate-700 mb-4">Generate New API Key</h2>
+  <form method="POST" action="/keys" class="flex flex-col sm:flex-row gap-3">
+    <div class="flex-1">
+      <input type="text" name="label" required
+        placeholder="Label — e.g. CI/CD Pipeline, Monitoring Service"
+        class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+    </div>
+    <div class="flex gap-2">
+      <button type="submit"
+        class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+        Generate
+      </button>
+      <button type="button" onclick="document.getElementById('generateForm').classList.add('hidden')"
+        class="border border-slate-300 hover:bg-slate-50 text-slate-600 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+        Cancel
+      </button>
+    </div>
+  </form>
+  <p class="text-xs text-slate-400 mt-2">The raw key is shown only once upon creation. Store it securely.</p>
+</div>
+
+<!-- Keys table -->
+<div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 overflow-hidden">
+  {{#if keys.length}}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="bg-slate-50 border-b border-slate-100">
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Label</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Created By</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Created</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Status</th>
+          <th class="px-5 py-3.5 text-right text-xs font-semibold text-slate-500 uppercase tracking-wide">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-50">
+        {{#each keys}}
+        <tr class="hover:bg-slate-50/70 transition-colors">
+          <td class="px-5 py-3.5">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span class="font-medium text-slate-700">{{label}}</span>
+            </div>
+          </td>
+          <td class="px-5 py-3.5 text-slate-600">{{#if createdBy}}{{createdBy.username}}{{else}}—{{/if}}</td>
+          <td class="px-5 py-3.5 text-xs text-slate-500">{{formatDate createdAt}}</td>
+          <td class="px-5 py-3.5">
+            {{#if isActive}}
+            <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>Active
+            </span>
+            {{else}}
+            <span class="inline-flex items-center gap-1 bg-slate-100 text-slate-500 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>Revoked
+            </span>
+            {{/if}}
+          </td>
+          <td class="px-5 py-3.5 text-right">
+            {{#if isActive}}
+            <form method="POST" action="/keys/{{_id}}/revoke"
+              onsubmit="return confirm('Revoke this API key? This cannot be undone.')">
+              <button type="submit"
+                class="inline-flex items-center gap-1.5 text-xs font-medium border border-red-200 text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                Revoke
+              </button>
+            </form>
+            {{/if}}
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="flex flex-col items-center justify-center py-20 text-slate-400">
+    <svg class="w-14 h-14 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+    </svg>
+    <p class="text-sm font-medium text-slate-500 mb-1">No API keys yet</p>
+    <p class="text-sm text-slate-400">Generate a key to allow service integrations.</p>
+  </div>
+  {{/if}}
+</div>

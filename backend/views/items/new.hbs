@@ -1,0 +1,89 @@
+<div class="max-w-2xl mx-auto">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="/items" class="inline-flex items-center justify-center w-9 h-9 border border-slate-300 hover:bg-slate-100 rounded-xl transition-colors text-slate-500">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </a>
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800">Add New Item</h1>
+      <p class="text-sm text-slate-500">Register a new hardware asset</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 p-6">
+    <form method="POST" action="/items" novalidate>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+        <div>
+          <label for="itemId" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Item ID
+            <span class="text-xs font-normal text-slate-400 ml-1">(auto-generated if blank)</span>
+          </label>
+          <input type="text" id="itemId" name="itemId" placeholder="e.g. ITEM-A1B2C3D4"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+        </div>
+
+        <div>
+          <label for="serialNumber" class="block text-sm font-semibold text-slate-700 mb-1.5">Serial Number</label>
+          <input type="text" id="serialNumber" name="serialNumber" placeholder="Manufacturer serial"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+        </div>
+
+        <div>
+          <label for="brand" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Brand <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="brand" name="brand" required placeholder="e.g. Dell, HP, Lenovo"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+        </div>
+
+        <div>
+          <label for="model" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Model <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="model" name="model" required placeholder="e.g. Latitude 5520"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+        </div>
+
+        <div>
+          <label for="category" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Category <span class="text-red-500">*</span>
+          </label>
+          <select id="category" name="category" required
+            class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition bg-white">
+            <option value="">Select category…</option>
+            {{#each categories}}
+            <option value="{{this}}">{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        <div>
+          <label for="status" class="block text-sm font-semibold text-slate-700 mb-1.5">Status</label>
+          <select id="status" name="status"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition bg-white">
+            {{#each statuses}}
+            <option value="{{this}}" {{#if (eq this "Available")}}selected{{/if}}>{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="dateAcquired" class="block text-sm font-semibold text-slate-700 mb-1.5">Date Acquired</label>
+          <input type="date" id="dateAcquired" name="dateAcquired"
+            class="w-full sm:w-64 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+        <button type="submit"
+          class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          Create Item
+        </button>
+        <a href="/items" class="border border-slate-300 hover:bg-slate-50 text-slate-700 px-5 py-2.5 rounded-xl text-sm font-medium transition-colors">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

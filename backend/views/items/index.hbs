@@ -1,0 +1,146 @@
+<!-- Header -->
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Inventory</h1>
+    <p class="text-sm text-slate-500 mt-0.5">Manage all hardware assets</p>
+  </div>
+  <a href="/items/new"
+    class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+    Add Item
+  </a>
+</div>
+
+<!-- Filter bar -->
+<form method="GET" action="/items" class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 p-4 mb-6">
+  <div class="flex flex-col sm:flex-row gap-3">
+    <div class="flex-1">
+      <input type="text" name="search" value="{{search}}"
+        placeholder="Search by ID, serial, model, brand…"
+        class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+    </div>
+    <div class="sm:w-44">
+      <select name="category"
+        class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition bg-white">
+        <option value="">All Categories</option>
+        {{#each categories}}
+        <option value="{{this}}" {{#if (eq this ../selectedCategory)}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="sm:w-40">
+      <select name="status"
+        class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition bg-white">
+        <option value="">All Statuses</option>
+        {{#each statuses}}
+        <option value="{{this}}" {{#if (eq this ../selectedStatus)}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="flex gap-2">
+      <button type="submit"
+        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+        Filter
+      </button>
+      {{#if search}}{{else}}{{/if}}
+      <a href="/items" class="inline-flex items-center justify-center border border-slate-300 hover:bg-slate-50 text-slate-600 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors" title="Clear filters">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </a>
+    </div>
+  </div>
+</form>
+
+<!-- Table -->
+<div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-100 overflow-hidden">
+  {{#if items.length}}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="bg-slate-50 border-b border-slate-100">
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Item ID</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Brand / Model</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Category</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Serial #</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Status</th>
+          <th class="px-5 py-3.5 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Acquired</th>
+          <th class="px-5 py-3.5 text-right text-xs font-semibold text-slate-500 uppercase tracking-wide">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-50">
+        {{#each items}}
+        <tr class="hover:bg-slate-50/70 transition-colors">
+          <td class="px-5 py-3.5">
+            <code class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-mono">{{itemId}}</code>
+          </td>
+          <td class="px-5 py-3.5">
+            <p class="font-semibold text-slate-800">{{model}}</p>
+            <p class="text-xs text-slate-400 mt-0.5">{{brand}}</p>
+          </td>
+          <td class="px-5 py-3.5">
+            <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-1 rounded-full">{{category}}</span>
+          </td>
+          <td class="px-5 py-3.5 text-xs text-slate-500 font-mono">{{serialNumber}}</td>
+          <td class="px-5 py-3.5">
+            {{#if (eq status "Available")}}
+            <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>Available
+            </span>
+            {{else if (eq status "In-Use")}}
+            <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>In-Use
+            </span>
+            {{else if (eq status "Maintenance")}}
+            <span class="inline-flex items-center gap-1 bg-blue-100 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>Maintenance
+            </span>
+            {{else}}
+            <span class="inline-flex items-center gap-1 bg-red-100 text-red-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>Retired
+            </span>
+            {{/if}}
+          </td>
+          <td class="px-5 py-3.5 text-xs text-slate-500">{{formatDate dateAcquired}}</td>
+          <td class="px-5 py-3.5 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <a href="/items/{{_id}}/history" title="History"
+                class="inline-flex items-center justify-center w-8 h-8 border border-slate-200 hover:bg-slate-100 text-slate-500 rounded-lg transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </a>
+              <a href="/items/{{_id}}/edit" title="Edit"
+                class="inline-flex items-center justify-center w-8 h-8 border border-slate-200 hover:bg-indigo-50 hover:border-indigo-300 text-slate-500 hover:text-indigo-600 rounded-lg transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </a>
+              {{#if (eq ../user.role "Admin")}}
+              <form method="POST" action="/items/{{_id}}/delete"
+                onsubmit="return confirm('Delete this item? This cannot be undone.')">
+                <button type="submit" title="Delete"
+                  class="inline-flex items-center justify-center w-8 h-8 border border-slate-200 hover:bg-red-50 hover:border-red-300 text-slate-500 hover:text-red-600 rounded-lg transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </form>
+              {{/if}}
+            </div>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  <div class="px-5 py-3 border-t border-slate-100 bg-slate-50 text-xs text-slate-500">
+    Showing <span class="font-semibold text-slate-700">{{items.length}}</span> item(s)
+  </div>
+  {{else}}
+  <div class="flex flex-col items-center justify-center py-20 text-slate-400">
+    <svg class="w-14 h-14 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+    </svg>
+    <p class="text-base font-medium text-slate-500 mb-1">No items found</p>
+    <p class="text-sm mb-4">Try adjusting your filters or add a new item.</p>
+    <a href="/items/new" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      Add First Item
+    </a>
+  </div>
+  {{/if}}
+</div>

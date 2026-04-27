@@ -1,0 +1,133 @@
+/* ─────────────────────────────────────────
+   Computer Inventory System — Custom Styles
+   ───────────────────────────────────────── */
+
+/* Layout */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar tweaks */
+.navbar-brand {
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+/* Cards */
+.card {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Tables */
+.table > :not(caption) > * > * {
+  vertical-align: middle;
+}
+
+.table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6c757d;
+  font-weight: 600;
+}
+
+/* Badges */
+.badge {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Monospace for IDs */
+code {
+  background-color: rgba(0, 0, 0, 0.04);
+  padding: 0.1em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+  color: #c7254e;
+}
+
+/* Login page centering */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+/* Stat cards hover */
+.card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+  transition: box-shadow 0.2s ease;
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Alerts */
+.alert {
+  border-radius: 0.5rem;
+}
+
+/* Footer */
+.footer {
+  font-size: 0.85rem;
+}
+
+/* Status badge helpers */
+.status-available { background-color: #198754; }
+.status-inuse     { background-color: #ffc107; color: #212529; }
+.status-maint     { background-color: #0dcaf0; color: #212529; }
+.status-retired   { background-color: #dc3545; }
+
+/* Responsive table scroll */
+.table-responsive {
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+
+/* Action button group in tables */
+.btn-group .btn {
+  padding: 0.2rem 0.5rem;
+}
+
+/* Page header spacing */
+h2 {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+/* Key display */
+#rawKey {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  background-color: #f8f9fa;
+}
+
+/* Quick action buttons spacing */
+.card-body .btn + .btn {
+  margin-left: 0;
+}
+
+/* Sidebar / nav active link */
+.navbar .nav-link:hover {
+  opacity: 0.85;
+}
